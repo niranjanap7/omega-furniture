@@ -508,6 +508,175 @@ body {
   .slider-btn { display: none; }                           /* swipe on phones */
 }
 
+/* //////////////////////////////////////////////////////////////////////////// */
+
+/* WHY CHOOSE US SECTION */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Inter:wght@300;400;500&display=swap');
+
+.why-choose {
+    --gold: #c9a45c;
+    --gold-soft: rgba(201, 164, 92, 0.35);
+    --bg: #0e0b09;
+    --card: #17120f;
+    --text: #f4efe8;
+    --muted: #a99f93;
+
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-sizing: border-box;
+    padding: 50px 6%;
+    background:
+        radial-gradient(ellipse at top, rgba(201,164,92,0.08), transparent 60%),
+        var(--bg);
+    font-family: 'Inter', sans-serif;
+    color: var(--text);
+}
+
+/* ---------- Heading (compact) ---------- */
+.section-heading {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 36px;
+}
+
+.eyebrow {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+}
+
+.section-heading h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(30px, 4vw, 48px);
+    line-height: 1.1;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+.section-heading h2 span { color: var(--gold); }
+
+.divider {
+    width: 55px;
+    height: 1px;
+    background: var(--gold);
+    margin: 16px auto;
+}
+
+.section-heading p {
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--muted);
+    margin: 0;
+}
+
+/* ---------- Cards grid (4 + 3 centred) ---------- */
+.choose-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+    max-width: 1150px;
+    margin: 0 auto;
+}
+
+.choose-card {
+    position: relative;
+    flex: 0 1 calc(25% - 14px);
+    min-width: 220px;
+    background: linear-gradient(160deg, var(--card), #110d0b);
+    border: 1px solid rgba(201, 164, 92, 0.15);
+    border-radius: 6px;
+    padding: 26px 20px 24px;
+    text-align: center;
+    overflow: hidden;
+    transition: transform .4s ease, border-color .4s ease, box-shadow .4s ease;
+}
+
+.choose-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: var(--gold);
+    transform: translateX(-50%);
+    transition: width .5s ease;
+}
+
+.choose-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--gold-soft);
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.5);
+}
+
+.choose-card:hover::before { width: 100%; }
+
+/* ---------- Icon ---------- */
+.choose-card .icon {
+    width: 50px;
+    height: 50px;
+    margin: 0 auto 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--gold-soft);
+    border-radius: 50%;
+    transition: background .4s ease;
+}
+
+.choose-card .icon svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: var(--gold);
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: stroke .4s ease;
+}
+
+.choose-card:hover .icon { background: var(--gold); }
+.choose-card:hover .icon svg { stroke: #0e0b09; }
+
+/* ---------- Text ---------- */
+.choose-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 1.25;
+    margin: 0 0 8px;
+    color: var(--text);
+}
+
+.choose-card p {
+    font-size: 12.5px;
+    font-weight: 300;
+    line-height: 1.6;
+    color: var(--muted);
+    margin: 0;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+    .choose-card { flex: 0 1 calc(33.33% - 12px); }
+}
+@media (max-width: 800px) {
+    .why-choose { min-height: auto; padding: 60px 5%; }
+    .choose-card { flex: 0 1 calc(50% - 9px); }
+}
+@media (max-width: 560px) {
+    .choose-card { flex: 1 1 100%; }
+}
 
 /* //////////////////////////////////////////////////////////////////////////////// */
 
