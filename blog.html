@@ -1,12 +1,25 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BLOG | The Journal</title>
+    <title>Omega furniture | The Journal</title>
     <link rel="stylesheet" href="blog.css">
 </head>
+
 <body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <img src="logo.png" alt="logo">
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="index.html#about">About</a>
+            <a href="index.html#product">Product</a>
+            <a href="blog.html">Blog</a>
+            <a href="contact.html">Contact Us</a>
+        </div>
+    </nav>
     <section class="blog-section" id="blog">
         <div class="blog-wrap">
 
@@ -63,5 +76,23 @@
 
         </div>
     </section>
+
+    <script>
+    const navbar = document.querySelector('.navbar');
+    let lastScroll = window.scrollY;
+
+    window.addEventListener('scroll', () => {
+        const current = window.scrollY;
+
+        if (current > lastScroll && current > 100) {
+            navbar.classList.add('nav-hidden');      // scrolling down: hide
+        } else if (current < lastScroll) {
+            navbar.classList.remove('nav-hidden');   // scrolling up: show
+        }
+
+        lastScroll = current;
+    });
+</script>
 </body>
+
 </html>

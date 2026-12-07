@@ -60,6 +60,7 @@
         </div>
     </section>
 
+    ```html
     <section class="about-us" id="about">
         <div class="about-container">
 
@@ -68,36 +69,40 @@
             <div class="about-content">
                 <div class="about-text">
                     <p>
-                        At Omega Furniture, we believe a home is more than walls and rooms.
-                        It is a story that grows with the people who live in it.
+                        Established in 1996, Omega Furniture and Interiors has grown
+                        from a humble furniture distribution business into a leading
+                        name in the furniture industry.
                     </p>
                     <p>
-                        Based in Kannur, we craft timeless furniture from solid wood and
-                        natural materials, designed for modern living and built to last for
-                        generations. Every piece is shaped with care, so your space feels
-                        warm, personal and truly yours.
+                        With expertise in plastic molded furniture, sofa manufacturing,
+                        interiors and retail, we are committed to delivering quality
+                        products and thoughtful solutions. Our journey is driven by
+                        innovation, skilled people and lasting customer relationships.
+                        At Omega, we believe in building not just furniture, but
+                        opportunities, trust and a better future.
                     </p>
                 </div>
 
                 <div class="about-image">
-                    <img src="about.png" alt="Omega Furniture craftsmanship">
+                    <img src="about.png" alt="Omega Furniture and Interiors">
                 </div>
             </div>
 
             <div class="about-stats">
                 <div class="stat">
-                    <h3>15+</h3>
-                    <p>Years of experience</p>
+                    <h3>30+</h3>
+                    <p>Years of Experience</p>
                 </div>
                 <div class="stat">
-                    <h3>170+</h3>
-                    <p>Completed projects</p>
+                    <h3>1000+</h3>
+                    <p>Happy Customers</p>
                 </div>
                 <div class="stat">
-                    <h3>100+</h3>
-                    <p>Client reviews</p>
+                    <h3>1996</h3>
+                    <p>Established</p>
                 </div>
             </div>
+
         </div>
     </section>
 
@@ -415,94 +420,23 @@
         </div>
     </section>
 
+    <script>
+    const navbar = document.querySelector('.navbar');
+    let lastScroll = window.scrollY;
 
-    <section class="ct-section" id="contact">
-        <div class="ct-wrap">
+    window.addEventListener('scroll', () => {
+        const current = window.scrollY;
 
-            <div class="ct-head">
-                <span class="ct-eyebrow">Contact Us</span>
-                <h2>Get In Touch</h2>
-                <div class="ct-divider"></div>
-            </div>
+        if (current > lastScroll && current > 100) {
+            navbar.classList.add('nav-hidden');      // scrolling down: hide
+        } else if (current < lastScroll) {
+            navbar.classList.remove('nav-hidden');   // scrolling up: show
+        }
 
-            <div class="ct-grid">
+        lastScroll = current;
+    });
+</script>
 
-                <!-- Left: form -->
-                <form class="ct-form" action="#" method="post">
-                    <h3 class="ct-form-title">Send us a message</h3>
-
-                    <label for="ct-name">Name</label>
-                    <input id="ct-name" type="text" name="name" placeholder="Your name" required>
-
-                    <label for="ct-email">Email</label>
-                    <input id="ct-email" type="email" name="email" placeholder="you@example.com" required>
-
-                    <label for="ct-subject">Subject</label>
-                    <input id="ct-subject" type="text" name="subject" placeholder="Sofa, bed, office furniture...">
-
-                    <label for="ct-msg">Message</label>
-                    <textarea id="ct-msg" name="message" rows="5"
-                        placeholder="Tell us what you are looking for"></textarea>
-
-                    <button type="submit" class="ct-btn">Send Message</button>
-                </form>
-
-                <!-- Right: details + map -->
-                <div class="ct-info">
-                    <p class="ct-lead">
-                        Visit our showroom in Kannur or send us a message. Our team will help you
-                        choose the right furniture and answer any questions about delivery or warranty.
-                    </p>
-
-                    <div class="ct-items">
-                        <div class="ct-item">
-                            <div class="ct-icon"><svg viewBox="0 0 24 24">
-                                    <path
-                                        d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" />
-                                </svg></div>
-                            <h3>Phone Number</h3>
-                            <p>+91 62381 63629</p>
-                        </div>
-
-                        <div class="ct-item">
-                            <div class="ct-icon"><svg viewBox="0 0 24 24">
-                                    <rect x="2" y="4" width="20" height="16" rx="2" />
-                                    <polyline points="22 6 12 13 2 6" />
-                                </svg></div>
-                            <h3>Email Address</h3>
-                            <p>admin@omegafurniture.in</p>
-                        </div>
-
-                        <div class="ct-item">
-                            <div class="ct-icon"><svg viewBox="0 0 24 24">
-                                    <path
-                                        d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
-                                </svg></div>
-                            <h3>WhatsApp</h3>
-                            <p>+916238163629</p>
-                        </div>
-
-                        <div class="ct-item">
-                            <div class="ct-icon"><svg viewBox="0 0 24 24">
-                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                                    <circle cx="12" cy="10" r="3" />
-                                </svg></div>
-                            <h3>Our Showroom</h3>
-                            <p>Anchampeedika Kannur Rd, Kannur, Kerala 670331 </p>
-                        </div>
-                    </div>
-
-                    <div class="ct-map">
-                        <iframe
-                            src="https://www.google.com/maps/place/Omega+Furnitures+and+Interiors/@11.974971,75.3522383,17z/data=!3m1!4b1!4m6!3m5!1s0x3ba43fe4cfcf03b7:0x387f1cca0b74fb11!8m2!3d11.974971!4d75.3522383!16s%2Fg%2F11nxqyx1wg?entry=ttu&g_ep=EgoyMDI2MTIwMS4wIKXMDSoASAFQAw%3D%3D"
-                            loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"
-                            title="Showroom location"></iframe>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
 </body>
 
 </html>

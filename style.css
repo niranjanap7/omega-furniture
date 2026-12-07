@@ -31,22 +31,30 @@ body {
     overflow: hidden;
 }
 
-/* Navbar */
 .navbar {
-    position: absolute;
+    position: fixed;          /* was absolute */
     top: 20px;
     left: 5%;
     width: 90%;
     height: 60px;
+    z-index: 100;
+
+    /* background: rgba(43, 40, 35, 0.92);   /* needed so text stays readable over content */
+    /*backdrop-filter: blur(8px);
+    border: 1px solid #514a3e; */
 
     display: flex;
     align-items: center;
     justify-content: space-between;
-
     padding: 0 15px;
     border-radius: 40px;
     font-family: 'DM Sans', sans-serif;
 
+    transition: transform 0.35s ease;
+}
+
+.navbar.nav-hidden {
+    transform: translateY(-140%);
 }
 
 .navbar img{
