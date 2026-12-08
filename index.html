@@ -29,7 +29,7 @@
             <img src="logo.png" alt="logo">
             <div class="nav-links">
                 <a href="#heroo">Home</a>
-                <a href="#about">About</a>
+                <a href="about.html">About</a>
                 <a href="#product">Product</a>
                 <a href="blog.html">Blog</a>
                 <a href="contact.html">Contact Us</a>
@@ -56,6 +56,7 @@
             </div>
             <div class="hero-buttons">
                 <a href="#product" class="btn-primary">EXPLORE</a>
+                <a href="tel:+918606113332" class="btn-secondary">CALL NOW</a>
             </div>
         </div>
     </section>
@@ -339,6 +340,118 @@
         </div>
     </section>
 
+    <!-- Reviews -->
+    <section class="about-reviews">
+        <h2 class="reviews-title">What Our Customers Say</h2>
+        <p class="reviews-sub">Reviews from Google</p>
+
+        <div class="reviews-grid">
+            <article class="review-card">
+                <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+                <p class="review-text">I have been purchasing from Omega Furniture for the past few years, and I have
+                    never had a bad experience. All their products are premium quality, and their customer service is
+                    truly top-notch.
+
+                    The staff at Omega, especially Gayathri chechi, is very welcoming and has detailed knowledge about
+                    the products. They never force customers to buy anything; instead, they patiently provide
+                    suggestions and recommend the best products based on our requirements.</p>
+                <div class="review-author">
+                    <span class="review-avatar">S</span>
+                    <span class="review-name">Sunu S</span>
+                </div>
+            </article>
+
+            <article class="review-card">
+                <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+                <p class="review-text">I had a great experience with Omega Furniture & Interior. Their workmanship,
+                    attention to detail, and commitment to quality are outstanding. The team was professional, completed
+                    the work on time, and ensured every detail matched my expectations. The furniture is well-crafted,
+                    and the interior design has completely transformed the space. I highly recommend Omega Furniture &
+                    Interior to anyone looking for quality furniture and beautiful interior solutions</p>
+                <div class="review-author">
+                    <span class="review-avatar">S</span>
+                    <span class="review-name">Soumya P</span>
+                </div>
+            </article>
+
+            <article class="review-card">
+                <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+                <p class="review-text">Excellent furniture shop with a great selection of quality products. The staff
+                    were friendly, helpful, and professional especially Gayathri Ma'am. Delivery was on time, and the
+                    furniture looks amazing in my home. Highly recommended</p>
+                <div class="review-author">
+                    <span class="review-avatar">J</span>
+                    <span class="review-name">Jithesh</span>
+                </div>
+            </article>
+            <article class="review-card">
+                <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+                <p class="review-text">Excellent furniture store! Huge collection of high-quality items to choose from.
+                    Special thanks to the salesman, Suresh, for his exceptional service. He was professional, helpful,
+                    and ensured a smooth delivery. Highly recommend!</p>
+                <div class="review-author">
+                    <span class="review-avatar">S</span>
+                    <span class="review-name">Saheeda Haris</span>
+                </div>
+            </article>
+            <article class="review-card">
+                <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+                <p class="review-text">I purchased a wooden shelf and shoe rack from Omega furniture today. I find
+                    Excellent product quality and experienced good customer attention. Always suggest Omega for your
+                    furniture requirement</p>
+                <div class="review-author">
+                    <span class="review-avatar">S</span>
+                    <span class="review-name">Sreeothayoth</span>
+                </div>
+            </article>
+            <article class="review-card">
+                <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+                <p class="review-text">Customer service was good and excellent.. Excellent furniture are also available
+                    here with wonderful varieties</p>
+                <div class="review-author">
+                    <span class="review-avatar">G</span>
+                    <span class="review-name">Greeshma H</span>
+                </div>
+            </article>
+        </div>
+
+        <a href="https://share.google/bzUDhFsh9sTdccpQh" target="_blank" rel="noopener" class="reviews-btn">Read All
+            Reviews on Google</a>
+    </section>
+    <script>
+        const slider = document.querySelector('.reviews-grid');
+        let autoSlide;
+
+        function slideNext() {
+            const card = slider.querySelector('.review-card');
+            const step = card.offsetWidth + 28;                 // card width + gap
+            const atEnd = slider.scrollLeft + slider.clientWidth >= slider.scrollWidth - 5;
+
+            if (atEnd) {
+                slider.scrollTo({ left: 0, behavior: 'smooth' });   // back to the first card
+            } else {
+                slider.scrollBy({ left: step, behavior: 'smooth' });
+            }
+        }
+
+        function startSlide() {
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            stopSlide();
+            autoSlide = setInterval(slideNext, 4000);           // every 4 seconds
+        }
+
+        function stopSlide() {
+            clearInterval(autoSlide);
+        }
+
+        startSlide();
+
+        // pause while the visitor is looking at or touching the reviews
+        slider.addEventListener('mouseenter', stopSlide);
+        slider.addEventListener('mouseleave', startSlide);
+        slider.addEventListener('touchstart', stopSlide, { passive: true });
+        slider.addEventListener('touchend', () => setTimeout(startSlide, 3000));
+    </script>
 
     <section class="faq-section" id="faq">
         <div class="faq-wrap">
@@ -421,21 +534,91 @@
     </section>
 
     <script>
-    const navbar = document.querySelector('.navbar');
-    let lastScroll = window.scrollY;
+        const navbar = document.querySelector('.navbar');
+        let lastScroll = window.scrollY;
 
-    window.addEventListener('scroll', () => {
-        const current = window.scrollY;
+        window.addEventListener('scroll', () => {
+            const current = window.scrollY;
 
-        if (current > lastScroll && current > 100) {
-            navbar.classList.add('nav-hidden');      // scrolling down: hide
-        } else if (current < lastScroll) {
-            navbar.classList.remove('nav-hidden');   // scrolling up: show
-        }
+            if (current > lastScroll && current > 100) {
+                navbar.classList.add('nav-hidden');      // scrolling down: hide
+            } else if (current < lastScroll) {
+                navbar.classList.remove('nav-hidden');   // scrolling up: show
+            }
 
-        lastScroll = current;
-    });
-</script>
+            lastScroll = current;
+        });
+    </script>
+
+    <footer class="site-footer">
+        <div class="footer-main">
+
+            <!-- Brand -->
+            <div class="footer-brand">
+                <img src="logo.png" alt="Omega Furniture & Interiors">
+                <span class="footer-rule"></span>
+                <p>Crafting comfort. Inspiring spaces.</p>
+            </div>
+
+            <!-- Links 1 -->
+            <ul class="footer-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="index.html#product">Products</a></li>
+                <li><a href="blog.html">Blog</a></li>
+            </ul>
+
+            <!-- Links 2 -->
+            <ul class="footer-links">
+                <li><a href="index.html#faq">FAQ</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+
+            <!-- Contact -->
+            <div class="footer-contact">
+                <h3>Get in Touch</h3>
+                <a href="tel:+918606113332" class="footer-phone">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path
+                            d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                    </svg>
+                    +91 86061 13332
+                </a>
+                <a href="tel:+918606114449" class="footer-phone">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path
+                            d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                    </svg>
+                    +91 86061 14449
+                </a>
+
+                <div class="footer-social">
+                    <a href="#" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="2" width="20" height="20" rx="5" />
+                            <circle cx="12" cy="12" r="4" />
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                        </svg>
+                    </a>
+                    <a href="#" aria-label="Facebook">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom bar -->
+        <div class="footer-bottom">
+            <span>© 2026 Omega Furniture &amp; Interiors. All Rights Reserved.</span>
+            <span class="footer-credit">Designed with ♡ for better living.</span>
+        </div>
+    </footer>
 
 </body>
 

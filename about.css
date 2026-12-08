@@ -1,0 +1,591 @@
+html,
+body {
+    margin: 0;
+    padding: 0;
+    background: #2b2823;
+    color: #f1ebdf;
+    font-family: 'Jost', sans-serif;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* ---------- Navbar ---------- */
+.navbar {
+    position: fixed;
+    top: 20px;
+    left: 5%;
+    width: 90%;
+    height: 60px;
+    z-index: 100;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 15px;
+
+    /* background: rgba(43, 40, 35, 0.92);
+    backdrop-filter: blur(8px);
+    border: 1px solid #514a3e;
+    border-radius: 40px;
+    transition: transform 0.35s ease; */
+}
+
+.navbar.nav-hidden {
+    transform: translateY(-140%);
+}
+
+.navbar img {
+    width: 200px;
+    height: 50px;
+    object-fit: contain;
+    object-position: left center;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: rgb(198, 156, 156);
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    font-weight: 400;
+    text-decoration: none;
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    opacity: 0.6;
+}
+
+/* ---------- Shared button ---------- */
+.about-btn {
+    display: inline-block;
+    background: #c9a45c;
+    color: #14110d;
+    text-decoration: none;
+    padding: 12px 26px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    transition: background .3s;
+}
+
+.about-btn:hover {
+    background: #e3c88a;
+}
+
+/* ---------- 1. Hero ---------- */
+.about-hero {
+    position: relative;
+    min-height: 560px;
+    display: flex;
+    align-items: center;
+    padding: 130px 12% 150px;
+    background:
+        linear-gradient(90deg, rgba(20, 17, 13, .88), rgba(20, 17, 13, .5)),
+        url('images/about-hero.png') center / cover no-repeat;
+    clip-path: polygon(0 0, 100% 0, 100% 82%, 72% 100%, 0 86%);
+    overflow: hidden;
+}
+
+/* big faded watermark, like the reference */
+.about-hero::after {
+    content: 'ABOUT US';
+    position: absolute;
+    left: 0;
+    bottom: 6%;
+    width: 100%;
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-size: clamp(80px, 16vw, 220px);
+    line-height: 1;
+    color: rgba(255, 255, 255, .07);
+    pointer-events: none;
+}
+
+.about-hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.about-hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    font-size: clamp(42px, 6vw, 72px);
+    letter-spacing: 3px;
+    margin: 0 0 10px;
+}
+
+.about-hero p {
+    font-weight: 300;
+    font-size: 18px;
+    letter-spacing: 2px;
+    color: #e3c88a;
+    margin: 0 0 28px;
+}
+
+/* ---------- 2. Story ---------- */
+.about-story {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 70px 25px 100px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.about-story-images {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.about-story-images img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    border: 1px solid rgba(201, 164, 92, .35);
+}
+
+.about-story-images img:nth-child(odd) {
+    transform: translateY(35px);
+}
+
+.about-story-images img:nth-child(even) {
+    transform: translateY(-15px);
+}
+
+.about-eyebrow {
+    color: #c9a45c;
+    font-size: 12px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.about-story-text h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    font-size: clamp(26px, 3.2vw, 38px);
+    line-height: 1.25;
+    margin: 14px 0 20px;
+}
+
+.about-story-text p {
+    color: #b9b1a3;
+    font-weight: 300;
+    font-size: 15px;
+    line-height: 1.9;
+    margin: 0 0 16px;
+}
+
+.about-story-text h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-size: 20px;
+    color: #e3c88a;
+    margin: 22px 0 0;
+}
+
+/* ---------- 3. Values / What we do ---------- */
+.about-values {
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 20px 25px 110px;
+    text-align: center;
+}
+
+.about-values-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    font-size: 32px;
+    letter-spacing: 2px;
+    margin: 0 0 40px;
+}
+
+.about-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    margin-bottom: 45px;
+}
+
+.about-card {
+    padding: 32px 28px;
+    text-align: left;
+    box-shadow: 0 25px 30px -18px rgba(0, 0, 0, .55);
+     transition: transform .35s ease, box-shadow .35s ease;
+}
+
+.about-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 35px 35px -18px rgba(0, 0, 0, .7);
+}
+
+.about-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-size: 22px;
+    margin: 0 0 14px;
+}
+
+.about-card p {
+    font-weight: 300;
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+.card-dark {
+    background: #3d372b;
+    border: 1px solid #514a3e;
+    color: #eee7dc;
+}
+
+.card-sand {
+    background: #b9a98a;
+    color: #231f17;
+}
+
+.card-gold {
+    background: #c9a45c;
+    color: #1d1708;
+}
+
+.about-btn-center {
+    background: transparent;
+    color: #c9a45c;
+    border: 1px solid #c9a45c;
+}
+
+.about-btn-center:hover {
+    background: #c9a45c;
+    color: #14110d;
+}
+
+/* ---------- 4. Banner ---------- */
+.about-banner {
+    position: relative;
+    min-height: 480px;
+    display: flex;
+    align-items: center;
+    padding: 150px 12%;
+    background:
+        linear-gradient(90deg, rgba(20, 17, 13, .88), rgba(20, 17, 13, .55)),
+        url('images/about-banner.png') center / cover no-repeat fixed;
+    clip-path: polygon(0 12%, 28% 0, 100% 10%, 100% 90%, 70% 100%, 0 92%);
+    overflow: hidden;
+}
+
+.about-banner::after {
+    content: 'CONTACT';
+    position: absolute;
+    left: 0;
+    bottom: 8%;
+    width: 100%;
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-size: clamp(80px, 16vw, 220px);
+    line-height: 1;
+    color: rgba(255, 255, 255, .07);
+    pointer-events: none;
+}
+
+.about-banner-content {
+    position: relative;
+    z-index: 1;
+    max-width: 720px;
+}
+
+.about-banner h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    font-size: clamp(30px, 4.5vw, 52px);
+    line-height: 1.2;
+    margin: 0 0 14px;
+}
+
+.about-banner p {
+    font-weight: 300;
+    font-size: 18px;
+    letter-spacing: 2px;
+    color: #e3c88a;
+    margin: 0 0 28px;
+}
+
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+    .about-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .about-info {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 800px) {
+    .about-story {
+        grid-template-columns: 1fr;
+        gap: 70px;
+    }
+
+    .nav-links {
+        gap: 14px;
+    }
+
+    .nav-links a {
+        font-size: 14px;
+    }
+
+    .navbar img {
+        width: 90px;
+    }
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+    position: relative;
+    overflow: hidden;
+    color: #f1ebdf;
+    font-family: 'Jost', sans-serif;
+    background:
+        radial-gradient(ellipse 60% 70% at 0% 0%, rgba(150, 95, 45, .45), transparent 60%),
+        radial-gradient(ellipse 55% 60% at 100% 100%, rgba(205, 140, 70, .6), transparent 60%),
+        linear-gradient(180deg, #14100c 0%, #1b140e 55%, #3a2616 100%);
+}
+
+.site-footer *,
+.site-footer *::before,
+.site-footer *::after {
+    box-sizing: border-box;
+}
+
+/* big faded watermark */
+.site-footer::after {
+    content: 'Omega';
+    position: absolute;
+    left: 50%;
+    bottom: -0.22em;
+    transform: translateX(-50%);
+    font-family: 'Jost', sans-serif;
+    font-weight: 500;
+    font-size: clamp(70px, 12vw, 160px);
+    line-height: 1;
+    color: rgba(201, 140, 80, .14);
+    pointer-events: none;
+    user-select: none;
+}
+
+/* Main row */
+.footer-main {
+    position: relative;
+    z-index: 1;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 28px 25px 40px;
+    display: grid;
+    grid-template-columns: 1.4fr .9fr .9fr 1.2fr;
+    align-items: center;
+}
+
+/* thin gold divider before each column except the first */
+.footer-links,
+.footer-contact {
+    position: relative;
+    padding-left: 28px;
+}
+
+.footer-links::before,
+.footer-contact::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(180deg, transparent, rgba(201, 164, 92, .7), transparent);
+}
+
+/* Brand */
+.footer-brand {
+    padding-right: 24px;
+}
+
+.footer-brand img {
+    width: 100%;
+    max-width: 150px;
+    height: auto;
+    display: block;
+}
+
+.footer-rule {
+    display: block;
+    width: 38px;
+    height: 1px;
+    background: #c9a45c;
+    margin: 10px 0 8px;
+}
+
+.footer-brand p {
+    font-size: 14px;
+    font-weight: 300;
+    margin: 0;
+}
+
+/* Links */
+.footer-links {
+    list-style: none;
+    margin: 0;
+}
+
+.footer-links li {
+    margin-bottom: 8px;
+}
+
+.footer-links li:last-child {
+    margin-bottom: 0;
+}
+
+.footer-links a {
+    color: #f1ebdf;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 300;
+    transition: color .3s, padding-left .3s;
+}
+
+.footer-links a:hover {
+    color: #e3c88a;
+    padding-left: 6px;
+}
+
+/* Contact */
+.footer-contact h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-size: 20px;
+    margin: 0 0 10px;
+}
+
+.footer-phone {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #f1ebdf;
+    text-decoration: none;
+    font-size: 14px;
+    margin-bottom: 12px;
+    transition: color .3s;
+}
+
+.footer-phone:hover {
+    color: #e3c88a;
+}
+
+.footer-phone svg {
+    width: 18px;
+    height: 18px;
+    color: #d9a566;
+}
+
+/* Social icons */
+.footer-social {
+    display: flex;
+    gap: 10px;
+}
+
+.footer-social a {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #c9a45c;
+    border-radius: 50%;
+    color: #e3b877;
+    transition: background .3s, color .3s, transform .3s;
+}
+
+.footer-social a:hover {
+    background: #c9a45c;
+    color: #14110d;
+    transform: translateY(-4px);
+}
+
+.footer-social svg {
+    width: 15px;
+    height: 15px;
+}
+
+/* Bottom bar */
+.footer-bottom {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    gap: 6px 20px;
+    flex-wrap: wrap;
+    padding: 12px max(25px, calc((100% - 1100px) / 2 + 25px));
+    border-top: 1px solid rgba(217, 165, 102, .55);
+    background: rgba(60, 38, 22, .45);
+    font-size: 12px;
+    font-weight: 300;
+}
+
+.footer-credit {
+    color: #d9b184;
+    font-size: 11px;
+}
+
+/* ---------- Footer responsive ---------- */
+@media (max-width: 1000px) {
+    .footer-main {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px 0;
+        padding-bottom: 50px;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+
+    .footer-links:nth-of-type(1) {
+        padding-left: 0;
+    }
+
+    .footer-links:nth-of-type(1)::before {
+        display: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .footer-main {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding-top: 36px;
+    }
+
+    .footer-links,
+    .footer-contact {
+        padding-left: 0;
+    }
+
+    .footer-links::before,
+    .footer-contact::before {
+        display: none;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+}
