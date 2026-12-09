@@ -34,6 +34,11 @@
                 <a href="blog.html">Blog</a>
                 <a href="contact.html">Contact Us</a>
             </div>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
         </nav>
 
         <!-- Hero Heading -->
@@ -61,7 +66,6 @@
         </div>
     </section>
 
-    ```html
     <section class="about-us" id="about">
         <div class="about-container">
 
@@ -460,7 +464,7 @@
                 <span class="faq-eyebrow">Good to Know</span>
                 <h2>Frequently asked questions</h2>
                 <p>Everything you may want to ask before visiting our showroom or placing an order.</p>
-                <a class="faq-contact" href="#contact">Ask us directly</a>
+                <a class="faq-contact" href="contact.html">Ask us directly</a>
             </div>
 
             <div class="faq-list">
@@ -532,6 +536,15 @@
             </div>
         </div>
     </section>
+
+    <script>
+        const hamburger = document.getElementById("hamburger");
+        const navLinks = document.getElementById("navLinks");
+
+        hamburger.addEventListener("click", () => {
+            navLinks.classList.toggle("active");
+        });
+    </script>
 
     <script>
         const navbar = document.querySelector('.navbar');

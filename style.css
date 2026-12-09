@@ -101,6 +101,42 @@ body {
     font-size: 13px;
 }
 
+/* The 3 lines - hidden on desktop */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.hamburger span {
+  width: 25px;
+  height: 3px;
+  background: #000;
+}
+
+/* Phone view */
+@media (max-width: 768px) {
+  .hamburger {
+    display: flex;
+  }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: #fff;
+    padding: 20px;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+}
+
 /* Hero Heading */
 .hero-title {
     position: absolute;
@@ -1345,13 +1381,13 @@ body {
     text-decoration: none;
     font-size: 14px;
     font-weight: 300;
-    transition: color .3s, padding-left .3s;
+    /* transition: color .3s, padding-left .3s; */
 }
 
-.footer-links a:hover {
+/* .footer-links a:hover {
     color: #e3c88a;
     padding-left: 6px;
-}
+} */
 
 /* Contact */
 .footer-contact h3 {
