@@ -2,7 +2,7 @@ html,
 body {
     margin: 0;
     padding: 0;
-    background: #2b2823; /
+    background: #2b2823;
 }
 
 /* Navbar */
@@ -395,4 +395,159 @@ body {
   color: rgba(255, 170, 110, 0.18);
   pointer-events: none;
   user-select: none;
+}
+
+/* ==========================================================
+   nav.css — shared navbar + hamburger for every page.
+   Load this LAST in <head>. Base rules use :where() so each
+   page's own CSS still wins on desktop; mobile rules are firm.
+   ========================================================== */
+
+:where(.navbar) {
+    box-sizing: border-box;
+    position: fixed;
+    top: 20px;
+    left: 5%;
+    width: 90%;
+    height: 60px;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 15px;
+    transition: transform 0.35s ease;
+}
+:where(.navbar.nav-hidden) { transform: translateY(-140%); }
+:where(.navbar img) {
+    width: 200px;
+    height: 100px;
+    object-fit: contain;
+    object-position: left center;
+}
+:where(.nav-links) { display: flex; gap: 30px; }
+:where(.nav-links a) {
+    color: rgb(198, 156, 156);
+    text-decoration: none;
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+.navbar { box-sizing: border-box; }
+
+/* Hamburger button (hidden on desktop) */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    padding: 0 9px;
+    margin: 0;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+.hamburger span {
+    display: block;
+    width: 100%;
+    height: 3px;
+    background: #f5f2f2;
+    border-radius: 2px;
+    transition: transform 0.3s ease, opacity 0.2s ease;
+}
+.hamburger.active span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.hamburger.active span:nth-child(2) { opacity: 0; }
+.hamburger.active span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+.hamburger:focus-visible { outline: 2px solid #c9a55c; outline-offset: 2px; }
+
+/* Tablet + phone: collapse links into a dropdown */
+@media (max-width: 900px) {
+    .navbar {
+        left: 4%;
+        width: 92%;
+        padding: 0 8px 0 12px;
+    }
+    .navbar img { width: 110px; height: 60px; }
+
+    .hamburger { display: flex; }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: calc(100% + 8px);
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        gap: 0;
+        padding: 8px;
+        background: rgba(43, 40, 35, 0.97);
+        border: 1px solid #514a3e;
+        border-radius: 18px;
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+        backdrop-filter: blur(8px);
+    }
+    .nav-links.active { display: flex; }
+
+    .nav-links a {
+        display: block;
+        padding: 14px 16px;
+        font-size: 16px;
+        color: #f1ebdf;
+        border-radius: 12px;
+    }
+    .nav-links a + a { border-top: 1px solid rgba(255, 255, 255, 0.07); }
+    .nav-links a:hover,
+    .nav-links a:focus-visible { color: #c9a55c; opacity: 1; background: rgba(201, 165, 92, 0.08); }
+}
+
+/* ==========================================================
+   responsive.css — shared responsive fixes. Load after nav.css.
+   Section 1: footer (identical on every page, was sized in vw only)
+   ========================================================== */
+
+html { -webkit-text-size-adjust: 100%; }
+img { max-width: 100%; }
+
+/* ---------- Footer: laptop/tablet (≤1100px) ---------- */
+@media (max-width: 1100px) {
+    .footer {
+        aspect-ratio: auto;
+        padding: 40px 4vw 17vw;
+    }
+    .footer-nav { gap: 10px; }
+    .footer-nav a { font-size: 15px; }
+    .footer-left .footer-line { width: 110px; margin: 18px 0 12px; }
+    .footer-touch { font-size: 17px; }
+    .footer-right { width: min(320px, 45%); }
+    .footer-social { margin-bottom: 26px; }
+    .footer-social a { font-size: 22px; }
+    .footer-contact p { display: flex; align-items: flex-start; gap: 12px; white-space: normal; font-size: 14px; }
+    .footer-contact i { width: 18px; font-size: 14px; flex: none; margin-top: 3px; }
+    .footer-contact .footer-line { margin: 14px 0; }
+    .footer-watermark { font-size: 17vw; bottom: -2.5vw; }
+}
+
+/* ---------- Footer: phone / small tablet (≤700px) stacked ---------- */
+@media (max-width: 700px) {
+    .footer { padding: 44px 24px 24vw; }
+    .footer-top { flex-direction: column; gap: 36px; }
+    .footer-right { width: 100%; }
+    .footer-nav a { font-size: 16px; }
+    .footer-touch { font-size: 18px; }
+    .footer-contact p { font-size: 15px; overflow-wrap: anywhere; }
+    .footer-watermark { font-size: 26vw; bottom: -3.5vw; }
+}
+
+
+/* Blog: clear the fixed navbar, tidy spacing on small screens */
+@media (max-width: 900px) {
+    .blog-intro { margin-top: 44px; }
+    .blog-featured { margin-bottom: 56px; }
+    .blog-card-body p { min-height: 0; }
+}
+@media (max-width: 600px) {
+    .blog-wrap { padding: 0 18px; }
+    .blog-card .blog-img { height: 200px; }
 }
