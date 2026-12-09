@@ -148,6 +148,7 @@
   display: flex;
   /* justify-content: space-between; */
   margin-bottom: 3.6vw;
+  gap: 40px;
 }
 
 .footer-social a {
