@@ -27,7 +27,7 @@
         <!-- Navbar -->
         <nav class="navbar">
             <img src="logo.png" alt="logo">
-            <div class="nav-links">
+            <div class="nav-links" id="navLinks">
                 <a href="#heroo">Home</a>
                 <a href="about.html">About</a>
                 <a href="#product">Product</a>
@@ -536,13 +536,13 @@
             </div>
         </div>
     </section>
-
     <script>
         const hamburger = document.getElementById("hamburger");
         const navLinks = document.getElementById("navLinks");
 
         hamburger.addEventListener("click", () => {
             navLinks.classList.toggle("active");
+            hamburger.classList.toggle("active");
         });
     </script>
 
