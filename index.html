@@ -203,21 +203,81 @@
 
             <div class="about-stats">
                 <div class="stat">
-                    <h3>30+</h3>
+                    <h3 data-target="30" data-suffix="+">30+</h3>
                     <p>Years of Experience</p>
                 </div>
                 <div class="stat">
-                    <h3>100K+</h3>
+                    <h3 data-target="100" data-suffix="K+">100K+</h3>
                     <p>Happy Customers</p>
                 </div>
                 <div class="stat">
-                    <h3>1996</h3>
+                    <h3 data-target="1996" data-suffix="">1996</h3>
                     <p>Established</p>
                 </div>
             </div>
 
         </div>
     </section>
+
+    <script>
+        // Animate About stats counting up from 0 when scrolled into view
+        (function () {
+            const statsContainer = document.querySelector('.about-stats');
+            if (!statsContainer) return;
+
+            const counters = Array.from(statsContainer.querySelectorAll('.stat h3[data-target]'));
+            if (!counters.length) return;
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+            const duration = 1600;
+            let hasAnimated = false;
+
+            counters.forEach((el) => {
+                el.textContent = '0' + (el.dataset.suffix || '');
+            });
+
+            function animateCounters() {
+                if (hasAnimated) return;
+                hasAnimated = true;
+
+                const startTime = performance.now();
+
+                function tick(now) {
+                    const progress = Math.min((now - startTime) / duration, 1);
+                    const eased = 1 - Math.pow(1 - progress, 3);
+
+                    counters.forEach((el) => {
+                        const target = Number(el.dataset.target) || 0;
+                        const suffix = el.dataset.suffix || '';
+                        const current = Math.round(target * eased);
+                        el.textContent = current + suffix;
+                    });
+
+                    if (progress < 1) {
+                        requestAnimationFrame(tick);
+                    } else {
+                        counters.forEach((el) => {
+                            el.textContent = el.dataset.target + (el.dataset.suffix || '');
+                        });
+                    }
+                }
+
+                requestAnimationFrame(tick);
+            }
+
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    if (entries.some((entry) => entry.isIntersecting)) {
+                        animateCounters();
+                        observer.disconnect();
+                    }
+                }, { threshold: 0.3 });
+                observer.observe(statsContainer);
+            } else {
+                animateCounters();
+            }
+        })();
+    </script>
 
     <section class="categories" id="product">
         <div class="categories__head">
@@ -414,14 +474,76 @@
     </section>
 
     <script>
-        // Category arrows: scroll by one card
-        document.querySelectorAll('.categories .slider-btn').forEach((btn) => {
-            btn.addEventListener('click', () => {
-                const grid = document.querySelector('.categories__grid');
-                const step = grid.querySelector('.cat-card').offsetWidth + 18;   // card width + gap
-                grid.scrollBy({ left: btn.classList.contains('next') ? step : -step, behavior: 'smooth' });
+        // Category slider: auto-scroll + arrow navigation
+        (function () {
+            const sliderWrap = document.querySelector('.categories__slider');
+            const grid = document.querySelector('.categories__grid');
+            if (!sliderWrap || !grid) return;
+
+            let autoSlide;
+            let resumeTimer;
+
+            function getStep() {
+                const card = grid.querySelector('.cat-card');
+                if (!card) return 300;
+                const gap = parseFloat(getComputedStyle(grid).columnGap || getComputedStyle(grid).gap) || 18;
+                return card.offsetWidth + gap;
+            }
+
+            function slideNext() {
+                const atEnd = grid.scrollLeft + grid.clientWidth >= grid.scrollWidth - 5;
+                if (atEnd) {
+                    grid.scrollTo({ left: 0, behavior: 'smooth' });
+                } else {
+                    grid.scrollBy({ left: getStep(), behavior: 'smooth' });
+                }
+            }
+
+            function slidePrev() {
+                const atStart = grid.scrollLeft <= 5;
+                if (atStart) {
+                    grid.scrollTo({ left: grid.scrollWidth - grid.clientWidth, behavior: 'smooth' });
+                } else {
+                    grid.scrollBy({ left: -getStep(), behavior: 'smooth' });
+                }
+            }
+
+            function stopAuto() {
+                clearInterval(autoSlide);
+                clearTimeout(resumeTimer);
+            }
+
+            function startAuto() {
+                if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+                stopAuto();
+                autoSlide = setInterval(slideNext, 3200);
+            }
+
+            sliderWrap.querySelectorAll('.slider-btn').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    if (btn.classList.contains('next')) slideNext();
+                    else slidePrev();
+                    startAuto();
+                });
             });
-        });
+
+            sliderWrap.addEventListener('mouseenter', stopAuto);
+            sliderWrap.addEventListener('mouseleave', startAuto);
+            sliderWrap.addEventListener('focusin', stopAuto);
+            sliderWrap.addEventListener('focusout', startAuto);
+            grid.addEventListener('touchstart', stopAuto, { passive: true });
+            grid.addEventListener('touchend', () => {
+                clearTimeout(resumeTimer);
+                resumeTimer = setTimeout(startAuto, 3000);
+            }, { passive: true });
+
+            document.addEventListener('visibilitychange', () => {
+                if (document.hidden) stopAuto();
+                else startAuto();
+            });
+
+            startAuto();
+        })();
     </script>
 
     <section class="why-choose">
